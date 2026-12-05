@@ -1,19 +1,25 @@
 name: Build all platforms
+
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with:
+          distribution: temurin
+          java-version: 17
       - run: npm install
       - run: npx cap add android
       - run: node scripts/patch-android.js
@@ -22,13 +28,17 @@ jobs:
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Noor-Islam-Android.apk
       - uses: actions/upload-artifact@v4
-        with: { name: android-apk, path: Noor-Islam-Android.apk }
+        with:
+          name: android-apk
+          path: Noor-Islam-Android.apk
+
   ios:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
       - run: npm install
       - run: npx cap add ios
       - run: ./scripts/patch-ios.sh
@@ -41,20 +51,24 @@ jobs:
           mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qry ../../Noor-Islam-iOS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
-        with: { name: ios-ipa, path: Noor-Islam-iOS-unsigned.ipa }
+        with:
+          name: ios-ipa
+          path: Noor-Islam-iOS-unsigned.ipa
+
   desktop:
     strategy:
       matrix:
-        os: [windows-latest, macos-14, ubuntu-latest]
+        os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
       - run: npm install
       - if: matrix.os == 'windows-latest'
         run: npm run dist:win
-      - if: matrix.os == 'macos-14'
+      - if: matrix.os == 'macos-latest'
         run: npm run dist:mac -- --x64 --arm64
       - if: matrix.os == 'ubuntu-latest'
         run: npm run dist:linux
@@ -67,12 +81,16 @@ jobs:
             dist/*.zip
             dist/*.AppImage
             dist/*.deb
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [android, ios, desktop]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
-        with: { path: out, merge-multiple: true }
+        with:
+          path: out
+          merge-multiple: true
       - uses: softprops/action-gh-release@v2
-        with: { files: out/* }
+        with:
+          files: out/*
