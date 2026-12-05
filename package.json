@@ -1,0 +1,36 @@
+{
+  "name": "noor-islam",
+  "version": "1.0.0",
+  "description": "نور الإسلام - المنصة الإيمانية الشاملة",
+  "author": {"name": "Noor Islam", "email": "noor@example.com"},
+  "homepage": "https://github.com/",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 --ia32 --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0",
+    "@capacitor/ios": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "6.2.0",
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.noor.islam",
+    "productName": "Noor Islam",
+    "files": ["electron/**", "www/**", "package.json"],
+    "directories": {"buildResources": "build", "output": "dist"},
+    "win": {"icon": "build/icon.ico", "target": ["nsis", "portable"]},
+    "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true},
+    "mac": {"icon": "build/icon.png", "category": "public.app-category.lifestyle", "target": ["dmg", "zip"], "identity": null,
+            "extendInfo": {"NSMicrophoneUsageDescription": "للبحث الصوتي", "NSCameraUsageDescription": "للكاميرا", "NSLocationUsageDescription": "لحساب مواقيت الصلاة والقبلة"}},
+    "linux": {"icon": "build/icon.png", "category": "Utility", "target": ["AppImage", "deb"], "maintainer": "Noor Islam <noor@example.com>"}
+  }
+}
