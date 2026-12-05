@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور الإسلام — تحميل التطبيق لكل الأجهزة (v3.5.1)</title>
+  <link rel="icon" type="image/png" href="www/icon-192.png" />
+  <style>
+    :root {
+      --bg-top: #141928;
+      --bg-bottom: #0b0f19;
+      --card-bg: #182034;
+      --card-hover: #1f2a44;
+      --primary: #e0a946;
+      --primary-hover: #ebb859;
+      --primary-text: #111622;
+      --accent-soft: rgba(224, 169, 70, 0.14);
+      --border: rgba(224, 169, 70, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fb;
+      --muted: #9aa8c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(224, 169, 70, 0.14), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 36px 18px 64px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .logo-box {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      padding: 6px;
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--card-hover);
+      border-color: var(--border);
+    }
+
+    .badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .platform-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .platform-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-main {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sec {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-sec:hover {
+      border-color: var(--border);
+    }
+
+    .note-strip {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 34px;
+    }
+
+    .note-strip a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .section-heading {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .faq {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    details {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    details p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .help-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 24px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="logo-box">
+        <img src="assets/icon.png" alt="أيقونة نور الإسلام" />
+      </div>
+      <h1>تحب تنزّل نور الإسلام على إيه؟</h1>
+      <p class="subtitle">
+        القرآن الكريم ومواقيت الصلاة والقبلة والأذكار. اختر نوع جهازك وسيبدأ تحميل النسخة المناسبة من إصدار v3.5.1.
+      </p>
+    </header>
+
+    <section class="cards" aria-label="تحميل التطبيق حسب الجهاز">
+      <div class="card">
+        <div class="badge">AND</div>
+        <div>
+          <div class="platform-title">أندرويد</div>
+          <div class="platform-info">APK • 22.1 MB • أندرويد 8+</div>
+        </div>
+        <div class="actions">
+          <a class="btn-main" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/Noor-Islam-Android.apk">تحميل الآن</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">iOS</div>
+        <div>
+          <div class="platform-title">آيفون</div>
+          <div class="platform-info">IPA • 19.8 MB • iOS 16+</div>
+        </div>
+        <div class="actions">
+          <a class="btn-main" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/Noor-Islam-iOS-unsigned.ipa">تحميل IPA</a>
+          <a class="btn-sec" href="www/index.html">فتح نسخة الويب</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">WIN</div>
+        <div>
+          <div class="platform-title">ويندوز</div>
+          <div class="platform-info">EXE • 157 MB • سطح المكتب</div>
+        </div>
+        <div class="actions">
+          <a class="btn-main" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/Noor.Islam.Setup.1.0.0.exe">تحميل الآن</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">MAC</div>
+        <div>
+          <div class="platform-title">ماك</div>
+          <div class="platform-info">DMG / ZIP • ~103 MB • macOS</div>
+        </div>
+        <div class="actions">
+          <a class="btn-main" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/Noor-Islam-1.0.0-arm64.dmg">تحميل DMG</a>
+          <a class="btn-sec" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/Noor-Islam-1.0.0-arm64-mac.zip">تحميل ZIP</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">LNX</div>
+        <div>
+          <div class="platform-title">لينكس</div>
+          <div class="platform-info">AppImage / DEB • Linux</div>
+        </div>
+        <div class="actions">
+          <a class="btn-main" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/Noor-Islam-1.0.0.AppImage">تحميل AppImage</a>
+          <a class="btn-sec" href="https://github.com/aaboo1q2w3e4r5t6y-oss/Noor-AI-IsLam-PRO/releases/download/v3.5.1/noor-islam_1.0.0_amd64.deb">تحميل DEB</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="note-strip">
+      على الآيفون الأسهل بدون ملف: <a href="www/index.html">افتح النسخة الويب</a> ثم أضفها إلى الشاشة الرئيسية من المتصفح.
+    </div>
+
+    <h2 class="section-heading">بعد التحميل</h2>
+    <div class="faq">
+      <details>
+        <summary>أندرويد: كيف أثبت الملف؟</summary>
+        <p>افتح ملف APK بعد اكتمال التحميل، واسمح بالتثبيت من المتصفح أو من إعدادات تثبيت التطبيقات غير المعروفة إذا طلب النظام ذلك.</p>
+      </details>
+      <details>
+        <summary>آيفون: كيف أستخدم التطبيق؟</summary>
+        <p>الطريقة الأسرع هي فتح نسخة الويب وإضافتها إلى الشاشة الرئيسية عبر زر المشاركة في Safari، كما يتوفر ملف IPA غير موقّع لمن يستخدم أدوات تثبيت مخصصة.</p>
+      </details>
+      <details>
+        <summary>ويندوز: كيف أثبت البرنامج؟</summary>
+        <p>شغّل ملف EXE المحمّل واتبع خطوات التثبيت، وإذا ظهرت نافذة الحماية فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</p>
+      </details>
+      <details>
+        <summary>ماك: كيف أثبت التطبيق؟</summary>
+        <p>افتح ملف DMG أو فك ضغط ZIP واسحب التطبيق إلى مجلد Applications، وإذا منع macOS فتحه أول مرة فاسمح به من إعدادات الخصوصية والأمان.</p>
+      </details>
+      <details>
+        <summary>لينكس: كيف أشغّل النسخة؟</summary>
+        <p>لملف AppImage فعّل خيار التشغيل ثم افتحه مباشرة، أو ثبّت حزمة DEB عبر مدير الحزم أو الطرفية.</p>
+      </details>
+    </div>
+
+    <div class="help-box">
+      لا يظهر لك التحميل؟ انسخ الرابط وافتحه في المتصفح الرئيسي في جهازك، ولو لم يبدأ التحميل فافتح صفحة الإصدارات للاطلاع على جميع ملفات v3.5.1.
+    </div>
+
+    <footer>
+      <a href="www/index.html">فتح التطبيق على الويب مباشرة</a> • الإصدار v3.5.1
+    </footer>
+  </div>
+</body>
+</html>
